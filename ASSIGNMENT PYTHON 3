@@ -1,0 +1,49 @@
+```python
+def calculate_average(scores_list):
+    return sum(scores_list) / len(scores_list)
+
+def get_grade(average):
+    if average >= 80:
+        return "A (Excellent)"
+    elif average >= 70:
+        return "B (Very Good)"
+    elif average >= 60:
+        return "C (Credit)"
+    elif average >= 50:
+        return "D (Pass)"
+    else:
+        return "F (Fail)"
+
+def rank_students_data(student_data):
+    # Process data: list of [name, average, grade]
+    processed = []
+    for entry in student_data:
+        name = entry[0]
+        avg = calculate_average(entry[1:])
+        grade = get_grade(avg)
+        processed.append([name, avg, grade])
+
+    # Sort students by average descending (Bubble Sort)
+    n = len(processed)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if processed[j][1] < processed[j + 1][1]:
+                processed[j], processed[j + 1] = processed[j + 1], processed[j]
+
+    # Print table
+    print(f"{'Pos':<5} | {'Name':<10} | {'Average':<8} | {'Grade'}")
+    print("-" * 40)
+    for index, student in enumerate(processed):
+        print(f"{index + 1:<5} | {student[0]:<10} | {student[1]:<8.2f} | {student[2]}")
+
+# Data
+students = [
+    ("Chisom", 67, 85, 96, 34),
+    ("Praise", 66, 75, 95, 32),
+    ("Able", 54, 39, 79, 56),
+    ("Gift", 89, 59, 75, 36)
+]
+
+# Run ranking system
+rank_students_data(students)
+```
